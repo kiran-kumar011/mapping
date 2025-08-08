@@ -2,6 +2,8 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -54,10 +56,20 @@ react {
     autolinkLibrariesWithApp()
 }
 
+project.ext.react = [
+    enableHermes: true,  // This is the proper flag
+    bundleInDebug: true
+]
+
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
 def enableProguardInReleaseBuilds = false
+
+
+
+def enableHermes = project.ext.react.get("enableHermes", false)
+
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -85,6 +97,14 @@ android {
         versionCode 1
         versionName "1.0"
     }
+     compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+     packagingOptions {
+        pickFirst '**/libhermes.so'
+        pickFirst '**/libjsc.so'
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -110,9 +130,18 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    
+    debugImplementation("com.facebook.flipper:flipper:$FLIPPER_VERSION")
+    debugImplementation("com.facebook.flipper:flipper-network-plugin:$FLIPPER_VERSION")
+    debugImplementation("com.facebook.soloader:soloader:$SO_LOADER_VERSION")
 
-    if (hermesEnabled.toBoolean()) {
-        implementation("com.facebook.react:hermes-android")
+    // Add these for Kotlin 2.0 compatibility
+    debugImplementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion"
+
+    if (enableHermes) {
+        implementation("com.facebook.react:hermes-engine:+") {
+            exclude group:'com.facebook.fbjni'
+        }
     } else {
         implementation jscFlavor
     }
