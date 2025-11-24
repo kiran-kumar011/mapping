@@ -5,7 +5,7 @@ buildscript {
         compileSdkVersion = 35
         targetSdkVersion = 35
         ndkVersion = "27.1.12297006"
-        kotlinVersion = "2.0.21"
+        kotlinVersion = "1.9.24"
     }
     repositories {
         google()
@@ -14,10 +14,46 @@ buildscript {
         maven { url 'https://maven.facebook.com/releases' } // required for Flipper < 0.226.0
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
+        classpath("com.android.tools.build:gradle:8.2.2")
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}")
     }
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+subprojects { subproject ->
+  subproject.plugins.withId("com.android.application") {
+    def android = subproject.extensions.getByName("android")
+    try { android.compileSdkVersion rootProject.ext.compileSdkVersion } catch (ignored) {
+      try { android.compileSdk = rootProject.ext.compileSdkVersion } catch (ignored2) {}
+    }
+    try { android.buildToolsVersion rootProject.ext.buildToolsVersion } catch (ignored) {}
+
+    if (android.hasProperty('defaultConfig') && android.defaultConfig) {
+      try { android.defaultConfig.minSdkVersion rootProject.ext.minSdkVersion } catch (ignored) {
+        try { android.defaultConfig.minSdk = rootProject.ext.minSdkVersion } catch (ignored2) {}
+      }
+      try { android.defaultConfig.targetSdkVersion rootProject.ext.targetSdkVersion } catch (ignored) {
+        try { android.defaultConfig.targetSdk = rootProject.ext.targetSdkVersion } catch (ignored2) {}
+      }
+    }
+  }
+
+  subproject.plugins.withId("com.android.library") {
+    def android = subproject.extensions.getByName("android")
+    try { android.compileSdkVersion rootProject.ext.compileSdkVersion } catch (ignored) {
+      try { android.compileSdk = rootProject.ext.compileSdkVersion } catch (ignored2) {}
+    }
+    try { android.buildToolsVersion rootProject.ext.buildToolsVersion } catch (ignored) {}
+
+    if (android.hasProperty('defaultConfig') && android.defaultConfig) {
+      try { android.defaultConfig.minSdkVersion rootProject.ext.minSdkVersion } catch (ignored) {
+        try { android.defaultConfig.minSdk = rootProject.ext.minSdkVersion } catch (ignored2) {}
+      }
+      try { android.defaultConfig.targetSdkVersion rootProject.ext.targetSdkVersion } catch (ignored) {
+        try { android.defaultConfig.targetSdk = rootProject.ext.targetSdkVersion } catch (ignored2) {}
+      }
+    }
+  }
+}

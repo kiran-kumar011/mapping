@@ -1,12 +1,17 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import AuthNavigator from './app/navigation/AuthStack';
+import { StatusBar } from 'react-native';
+import RootStack from './app/navigation/RootStack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const App = () => {
   return (
-    <NavigationContainer>
-      <AuthNavigator />
-    </NavigationContainer>
+    <SafeAreaProvider
+      style={{
+        flex: 1,
+      }}>
+      <StatusBar barStyle="dark-content" />
+      <RootStack />
+    </SafeAreaProvider>
   );
 };
 

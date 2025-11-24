@@ -9,6 +9,9 @@ apply plugin: "com.facebook.react"
  * By default you don't need to apply any configuration, just uncomment the lines you need.
  */
 react {
+     // Prefer env, else fall back to hardcoded path
+    def nodePath = System.getenv("REACT_NATIVE_NODE_BINARY") ?: "/Users/kirankumar/.nvm/versions/node/v20.17.0/bin/node"
+    nodeExecutableAndArgs = [nodePath]
     /* Folders */
     //   The root of your project, i.e. where "package.json" lives. Default is '../..'
     // root = file("../../")
@@ -87,7 +90,8 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
-    compileSdk rootProject.ext.compileSdkVersion
+    compileSdkVersion rootProject.ext.compileSdkVersion
+
 
     namespace "com.mapping"
     defaultConfig {
