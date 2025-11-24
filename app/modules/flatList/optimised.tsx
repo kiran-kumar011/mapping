@@ -65,10 +65,10 @@ const Item = React.memo(function Item({
 
   return (
     <TouchableOpacity onPress={() => onPress(item.id)} style={styles.item}>
-      {/* <Image
+      <Image
         source={{ uri: `https://picsum.photos/id/${item.id}/2000/1200` }}
         style={styles.image}
-      /> */}
+      />
       <View style={styles.content}>
         <Text>{`#${item.id}`}</Text>
         <Text>{computed}</Text>
@@ -78,7 +78,7 @@ const Item = React.memo(function Item({
 });
 
 export default function OptimisedFlatList() {
-  console.time('coldStart'); // measure cold start -> stop on first layout
+  console.time('coldStartOptimised'); // measure cold start -> stop on first layout
   const [toggle, setToggle] = useState(false);
   const data = useMemo(
     () => Array.from({ length: 1000 }, (_, i) => ({ id: i, value: i })),
@@ -107,7 +107,7 @@ export default function OptimisedFlatList() {
         if (coldDone.current) {
           return;
         }
-        console.timeEnd('coldStart'); // stops exactly once after first visible items rendered
+        console.timeEnd('coldStartOptimised'); // stops exactly once after first visible items rendered
         coldDone.current = true;
       });
     },

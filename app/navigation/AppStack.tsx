@@ -1,5 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer } from '@react-navigation/native';
 import { Screens } from '../constants/Screens';
 import Dashboard from '../modules/dashboard/dashboard';
 import BaseLineFlatList from '../modules/flatList/baseline';
@@ -17,14 +18,25 @@ const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 const AppNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name={Screens.DASHBOARD} component={Dashboard} />
-      <Stack.Screen
-        name={Screens.OPTIMISED_LIST}
-        component={OptimisedFlatList}
-      />
-      <Stack.Screen name={Screens.BASE_LIST} component={BaseLineFlatList} />
-    </Stack.Navigator>
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: true }}>
+        <Stack.Screen
+          name={Screens.DASHBOARD}
+          options={{ headerShown: false }}
+          component={Dashboard}
+        />
+        <Stack.Screen
+          options={{ headerTitle: 'Optimized List' }}
+          name={Screens.OPTIMISED_LIST}
+          component={OptimisedFlatList}
+        />
+        <Stack.Screen
+          options={{ headerTitle: 'Baseline List' }}
+          name={Screens.BASE_LIST}
+          component={BaseLineFlatList}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 };
 

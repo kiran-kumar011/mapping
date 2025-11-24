@@ -49,10 +49,10 @@ const Item = ({
         marginHorizontal: 10,
         borderRadius: 8,
       }}>
-      {/* <Image
+      <Image
         source={{ uri: `https://picsum.photos/id/${item.id}/2000/1200` }}
         style={{ width: 80, height: 80 }}
-      /> */}
+      />
       <View
         style={{
           margin: 10,
@@ -66,7 +66,7 @@ const Item = ({
 
 export default function BaseLineFlatList() {
   const [toggle, setToggle] = useState(false);
-  console.time('coldStart'); // measure cold start -> stop on first layout
+  console.time('coldStartBase'); // measure cold start -> stop on first layout
   const data = Array.from({ length: 1000 }, (_, i) => ({ id: i, value: i }));
   const coldDone = useRef(false);
   // viewability config: tweak percent threshold as needed
@@ -95,7 +95,7 @@ export default function BaseLineFlatList() {
         if (coldDone.current) {
           return;
         }
-        console.timeEnd('coldStart'); // stops exactly once after first visible items rendered
+        console.timeEnd('coldStartBase'); // stops exactly once after first visible items rendered
         coldDone.current = true;
       });
     },
